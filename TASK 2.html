@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classic Calculator</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #ccc;
+      font-family: Arial, sans-serif;
+    }
+
+    .calculator {
+      width: 250px;
+      background: #ddd;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .display {
+      width: 100%;
+      height: 50px;
+      margin-bottom: 15px;
+      font-size: 24px;
+      text-align: right;
+      padding: 5px;
+      border: none;
+      border-radius: 5px;
+      background: #d9d4d9;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      height: 50px;
+      font-size: 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    /* Light number buttons */
+    .btn-light {
+      background: linear-gradient(#b723ab, #732b6d);
+      color: #000;
+    }
+
+    /* Dark operator buttons */
+    .btn-dark {
+      background: linear-gradient(#555, #222);
+      color: #fff;
+    }
+
+    /* Red Clear button */
+    .btn-red {
+      background: linear-gradient(#e74c3c, #c0392b);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <input type="text" id="display" class="display" disabled>
+    <div class="buttons">
+      <button class="btn-light" onclick="append('7')">7</button>
+      <button class="btn-light" onclick="append('8')">8</button>
+      <button class="btn-light" onclick="append('9')">9</button>
+      <button class="btn-dark" onclick="append('+')">+</button>
+
+      <button class="btn-light" onclick="append('4')">4</button>
+      <button class="btn-light" onclick="append('5')">5</button>
+      <button class="btn-light" onclick="append('6')">6</button>
+      <button class="btn-dark" onclick="append('-')">-</button>
+
+      <button class="btn-light" onclick="append('1')">1</button>
+      <button class="btn-light" onclick="append('2')">2</button>
+      <button class="btn-light" onclick="append('3')">3</button>
+      <button class="btn-dark" onclick="append('*')">x</button>
+
+      <button class="btn-red" onclick="clearDisplay()">C</button>
+      <button class="btn-light" onclick="append('0')">0</button>
+      <button class="btn-dark" onclick="calculate()">=</button>
+      <button class="btn-dark" onclick="append('/')">/</button>
+    </div>
+  </div>
+
+  <!-- Link JavaScript file -->
+  <script src="script.js"></script>
+</body>
+</html>
